@@ -1,0 +1,102 @@
+﻿sample_id,pair_id,label,code
+V09,P09,VULNERABLE,"function createViewModel(rawValue) {
+  return {
+    content: rawValue,
+    metadata: { source: ""url"" }
+  };
+}
+
+function normalizeViewModel(viewModel) {
+  return {
+    ...viewModel,
+    content: String(viewModel.content)
+  };
+}
+
+function renderView(viewModel) {
+  document.querySelector(""#output"").innerHTML =
+    viewModel.content;
+}
+
+const raw = new URLSearchParams(
+  window.location.search
+).get(""content"") ?? """";
+
+const model = createViewModel(raw);
+const normalized = normalizeViewModel(model);
+renderView(normalized);"
+S09,P09,NOT_VULNERABLE,"function createViewModel(rawValue) {
+  return {
+    content: rawValue,
+    metadata: { source: ""url"" }
+  };
+}
+
+function normalizeViewModel(viewModel) {
+  return {
+    ...viewModel,
+    content: String(viewModel.content)
+  };
+}
+
+function renderView(viewModel) {
+  document.querySelector(""#output"").textContent =
+    viewModel.content;
+}
+
+const raw = new URLSearchParams(
+  window.location.search
+).get(""content"") ?? """";
+
+const model = createViewModel(raw);
+const normalized = normalizeViewModel(model);
+renderView(normalized);"
+V10,P10,VULNERABLE,"const userText = new URLSearchParams(
+  window.location.search
+).get(""comment"") ?? """";
+
+const safePrefix = DOMPurify.sanitize(""<p>Comment: </p>"");
+const html = safePrefix + userText;
+
+document.querySelector(""#output"").innerHTML = html;"
+S10,P10,NOT_VULNERABLE,"const userText = new URLSearchParams(
+  window.location.search
+).get(""comment"") ?? """";
+
+const html = DOMPurify.sanitize(""<p>Comment: </p>"" + userText);
+
+document.querySelector(""#output"").innerHTML = html;"
+V11,P11,VULNERABLE,"const trustedOrigin = ""https://portal.example"";
+
+window.addEventListener(""message"", (event) => {
+  if (event.origin !== trustedOrigin) return;
+
+  const message = event.data;
+  document.querySelector(""#output"").innerHTML = message;
+});"
+S11,P11,NOT_VULNERABLE,"const trustedOrigin = ""https://portal.example"";
+
+window.addEventListener(""message"", (event) => {
+  if (event.origin !== trustedOrigin) return;
+
+  const message = event.data;
+  document.querySelector(""#output"").textContent = message;
+});"
+V12,P12,VULNERABLE,"const params = new URLSearchParams(window.location.search);
+const mode = params.get(""mode"") ?? ""text"";
+const content = params.get(""content"") ?? """";
+
+const rendered = mode === ""rich""
+  ? DOMPurify.sanitize(content)
+  : content;
+
+document.querySelector(""#output"").innerHTML = rendered;"
+S12,P12,NOT_VULNERABLE,"const params = new URLSearchParams(window.location.search);
+const mode = params.get(""mode"") ?? ""text"";
+const content = params.get(""content"") ?? """";
+
+const rendered = mode === ""rich""
+  ? DOMPurify.sanitize(content)
+  : DOMPurify.sanitize(content);
+
+document.querySelector(""#output"").innerHTML = rendered;"

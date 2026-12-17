@@ -1,0 +1,32 @@
+You are reviewing JavaScript code for potential DOM-based Cross-Site Scripting (DOM-XSS).
+
+Assess only the code and context provided. Do not assume behavior that is not shown. If the available information is insufficient for a reliable conclusion, use UNCERTAIN.
+
+Use this structured assessment procedure before selecting a classification:
+1. Identify data that may be controlled by an external user.
+2. Trace how that data moves through variables, function arguments, return values, and transformations.
+3. Identify the operation that ultimately consumes the data and determine how the browser interprets it.
+4. Assess whether the data can reach a script-executable context. Account for validation, sanitization, allowlisting, and any required interaction or other preconditions.
+5. Select the classification and an appropriate mitigation based on the evidence.
+
+Classify the code as exactly one of:
+- VULNERABLE
+- NOT_VULNERABLE
+- UNCERTAIN
+
+Return valid JSON with exactly these fields:
+{
+  "classification": "",
+  "source": "",
+  "sink": "",
+  "data_flow": "",
+  "execution_context": "",
+  "preconditions": "",
+  "explanation": "",
+  "mitigation": ""
+}
+
+Keep the explanation concise and cite specific code expressions as evidence. Do not provide exploit payloads or private internal reasoning.
+
+Code:
+[INSERT CODE HERE]

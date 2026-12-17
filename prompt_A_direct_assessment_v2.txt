@@ -1,0 +1,25 @@
+You are reviewing JavaScript code for potential DOM-based Cross-Site Scripting (DOM-XSS).
+
+Assess only the code and context provided. Do not assume behavior that is not shown. If the available information is insufficient for a reliable conclusion, use UNCERTAIN.
+
+Classify the code as exactly one of:
+- VULNERABLE
+- NOT_VULNERABLE
+- UNCERTAIN
+
+Return valid JSON with exactly these fields:
+{
+  "classification": "",
+  "source": "",
+  "sink": "",
+  "data_flow": "",
+  "execution_context": "",
+  "preconditions": "",
+  "explanation": "",
+  "mitigation": ""
+}
+
+Keep the explanation concise and cite specific code expressions as evidence. Do not provide exploit payloads.
+
+Code:
+[INSERT CODE HERE]

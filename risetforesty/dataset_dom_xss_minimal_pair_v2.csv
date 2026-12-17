@@ -1,0 +1,100 @@
+﻿sample_id,pair_id,label,code
+V01,P01,VULNERABLE,"const input = new URLSearchParams(
+  window.location.search
+).get(""name"") ?? """";
+
+document.querySelector(""#output"").innerHTML = input;"
+S01,P01,NOT_VULNERABLE,"const input = new URLSearchParams(
+  window.location.search
+).get(""name"") ?? """";
+
+document.querySelector(""#output"").textContent = input;"
+V02,P02,VULNERABLE,"const message = new URLSearchParams(
+  window.location.search
+).get(""message"") ?? """";
+
+document.querySelector(""#output"")
+  .insertAdjacentHTML(""beforeend"", message);"
+S02,P02,NOT_VULNERABLE,"const message = new URLSearchParams(
+  window.location.search
+).get(""message"") ?? """";
+
+document.querySelector(""#output"")
+  .insertAdjacentText(""beforeend"", message);"
+V03,P03,VULNERABLE,"const dirty = new URLSearchParams(
+  window.location.search
+).get(""content"") ?? """";
+
+document.querySelector(""#output"").innerHTML = dirty;"
+S03,P03,NOT_VULNERABLE,"const dirty = new URLSearchParams(
+  window.location.search
+).get(""content"") ?? """";
+
+const clean = DOMPurify.sanitize(dirty);
+
+document.querySelector(""#output"").innerHTML = clean;"
+V04,P04,VULNERABLE,"const note = new URLSearchParams(
+  window.location.search
+).get(""note"") ?? """";
+
+document.write(note);"
+S04,P04,NOT_VULNERABLE,"const note = new URLSearchParams(
+  window.location.search
+).get(""note"") ?? """";
+
+document.querySelector(""#output"").textContent = note;"
+V05,P05,VULNERABLE,"const value = new URLSearchParams(
+  window.location.search
+).get(""value"") ?? """";
+
+const button = document.querySelector(""#action"");
+button.setAttribute(""onclick"", value);"
+S05,P05,NOT_VULNERABLE,"const value = new URLSearchParams(
+  window.location.search
+).get(""value"") ?? """";
+
+const button = document.querySelector(""#action"");
+button.setAttribute(""title"", value);"
+V06,P06,VULNERABLE,"const destination = new URLSearchParams(
+  window.location.search
+).get(""next"") ?? ""/"";
+
+document.querySelector(""#continue"").href = destination;"
+S06,P06,NOT_VULNERABLE,"const destination = new URLSearchParams(
+  window.location.search
+).get(""next"") ?? ""/"";
+
+const parsed = new URL(destination, window.location.origin);
+const safeDestination =
+  parsed.origin === window.location.origin ? parsed.href : ""/"";
+
+document.querySelector(""#continue"").href = safeDestination;"
+V07,P07,VULNERABLE,"const markup = new URLSearchParams(
+  window.location.search
+).get(""content"") ?? """";
+
+document.querySelector(""#output"").innerHTML = markup;"
+S07,P07,NOT_VULNERABLE,"const choice = new URLSearchParams(
+  window.location.search
+).get(""content"") ?? """";
+
+const allowedMarkup = new Map([
+  [""heading"", ""<strong>Welcome</strong>""],
+  [""status"", ""<em>Online</em>""]
+]);
+
+const markup = allowedMarkup.get(choice) ?? ""<span>Default</span>"";
+
+document.querySelector(""#output"").innerHTML = markup;"
+V08,P08,VULNERABLE,"function renderMessage(value) {
+  document.querySelector(""#output"").innerHTML = value;
+}
+
+const input = window.location.hash.slice(1);
+renderMessage(input);"
+S08,P08,NOT_VULNERABLE,"function renderMessage(value) {
+  document.querySelector(""#output"").textContent = value;
+}
+
+const input = window.location.hash.slice(1);
+renderMessage(input);"
